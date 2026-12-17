@@ -82,7 +82,7 @@ body {
 #beatbar .tempo { min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
 #beatbar .tempo.off { color: var(--accent); }
 
-[data-bar] { cursor: pointer; scroll-margin: 3rem 0; }
+[data-bar] { cursor: pointer; }
 .bar.now-bar, .ref-row.now-bar { background: #2a2418; }
 .chord.now { color: #111; background: var(--accent); border-radius: 4px; padding: 0 0.15rem; margin: 0 -0.15rem; }
 .bar.cue, .ref-row.cue { outline: 2px dashed var(--accent); outline-offset: -2px; }
@@ -92,7 +92,7 @@ body {
 main {
   flex: 1;
   overflow-y: auto;
-  padding: 0.5rem 0.75rem 3rem;
+  padding: 0.5rem 0.75rem 50vh; /* room to scroll the last lines up */
 }
 
 .song-head {

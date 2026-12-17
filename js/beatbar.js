@@ -107,8 +107,17 @@ function drawChart() {
   } else {
     el.children[chord]?.classList.add('now');
   }
-  if (el !== shown) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (el !== shown) keepInView(el);
   shown = el;
+}
+
+// Keeps the highlighted line a quarter down the chart, so the next lines show.
+function keepInView(el) {
+  const box = view.getBoundingClientRect();
+  const top = el.getBoundingClientRect().top - box.top;
+  if (top < box.height * 0.1 || top > box.height * 0.5) {
+    view.scrollBy({ top: top - box.height * 0.25, behavior: 'smooth' });
+  }
 }
 
 function barElement(index) {

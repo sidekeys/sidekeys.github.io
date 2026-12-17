@@ -1,7 +1,7 @@
 // Keeps the page available offline. Serves files from the cache first and
 // refreshes the cache in the background, so an update shows on the next load.
 
-const CACHE = 'sidekeys-v4';
+const CACHE = 'sidekeys-v5';
 const FILES = [
   './',
   'index.html',
@@ -24,7 +24,9 @@ const FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  // reload: fetch from the server, not from the browser's HTTP cache.
+  const requests = FILES.map((file) => new Request(file, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
   self.skipWaiting();
 });
 
@@ -41,7 +43,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(event.request, { ignoreSearch: true });
-      const fresh = fetch(event.request)
+      // no-cache: ask the server, so the browser's HTTP cache can't serve an old copy.
+      const fresh = fetch(event.request.url, { cache: 'no-cache' })
         .then((res) => {
           if (res.ok) cache.put(event.request, res.clone());
           return res;
