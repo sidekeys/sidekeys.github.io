@@ -41,6 +41,54 @@ body {
   border-radius: 6px;
 }
 
+#beatbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#beatbar[hidden] { display: none; }
+
+#beatbar .cells {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+}
+
+#beatbar .cell {
+  height: 1.4rem;
+  border-radius: 3px;
+  background: #262626;
+}
+
+#beatbar .cell.down { background: #3a3a3a; }
+#beatbar .cell.bar-start { margin-left: 4px; }
+#beatbar .cell.now { background: var(--fg); }
+#beatbar .cell.down.now { background: #e74c3c; }
+#beatbar .cell.armed { background: var(--accent); }
+
+#beatbar .mode, #beatbar .tempo {
+  font-size: 0.85rem;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+#beatbar .tempo { min-width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+#beatbar .tempo.off { color: var(--accent); }
+
+[data-bar] { cursor: pointer; scroll-margin: 3rem 0; }
+.bar.now-bar, .ref-row.now-bar { background: #2a2418; }
+.chord.now { color: #111; background: var(--accent); border-radius: 4px; padding: 0 0.15rem; margin: 0 -0.15rem; }
+.bar.cue, .ref-row.cue { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.ref-now { margin-left: 0.75rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ref-now b { color: #111; background: var(--accent); border-radius: 4px; padding: 0 0.25rem; }
+
 main {
   flex: 1;
   overflow-y: auto;
@@ -222,3 +270,10 @@ dialog button {
 }
 
 dialog .hint a { color: var(--accent); }
+
+dialog label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}

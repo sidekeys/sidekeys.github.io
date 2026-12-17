@@ -1,7 +1,7 @@
 // Keeps the page available offline. Serves files from the cache first and
 // refreshes the cache in the background, so an update shows on the next load.
 
-const CACHE = 'sidekeys-v2';
+const CACHE = 'sidekeys-v4';
 const FILES = [
   './',
   'index.html',
@@ -12,6 +12,10 @@ const FILES = [
   'js/store.js',
   'js/google.js',
   'js/config.js',
+  'js/beat.js',
+  'js/midi.js',
+  'js/beatbar.js',
+  'js/timeline.js',
   'sample/sample-doc.json',
   'manifest.webmanifest',
   'icons/icon.svg',

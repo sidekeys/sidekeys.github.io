@@ -1,4 +1,5 @@
 // Turns a parsed song into HTML.
+// Bars and reference rows carry a data-bar key, as named in timeline.js.
 
 const DRAWBAR_COLOURS = ['brown', 'brown', 'white', 'white', 'black', 'white', 'black', 'black', 'white'];
 const BARS_PER_LINE = 4;
@@ -11,7 +12,7 @@ export function renderSong(song) {
       ${song.drawbars ? renderDrawbars(song.drawbars) : ''}
     </header>
     ${song.progressions.map(renderProgression).join('')}
-    <div class="chart">${song.items.map(renderItem).join('')}</div>`;
+    <div class="chart">${song.items.map((item, i) => renderItem(item, i)).join('')}</div>`;
 }
 
 function renderMeta({ meta }) {
@@ -34,25 +35,26 @@ function renderProgression(p) {
   return `
     <div class="progression">
       <div class="label">${esc(p.name)} =</div>
-      <div class="body">${p.rows.map(renderRow).join('')}${clue(p.clue)}</div>
+      <div class="body">${p.rows.map((row) => renderRow(row)).join('')}${clue(p.clue)}</div>
     </div>`;
 }
 
-function renderItem(item) {
+function renderItem(item, i) {
   if (item.type === 'heading') return `<h2>${esc(item.text)}</h2>`;
   if (item.type === 'note') return `<p class="note">${linkify(item.text)}</p>`;
   const ref = item.ref
-    ? `<div class="ref-row"><span class="ref">${esc(item.ref.name)}</span>${repeats(item.ref.repeats)}</div>`
+    ? `<div class="ref-row" data-bar="ref:${i}"><span class="ref">${esc(item.ref.name)}</span>${repeats(item.ref.repeats)}<span class="ref-now"></span></div>`
     : '';
   return `
     <section class="section${item.ref && !item.rows.length ? ' is-ref' : ''}">
       <div class="label">${esc(item.label)}</div>
-      <div class="body">${ref}${item.rows.map(renderRow).join('')}${clue(item.clue)}</div>
+      <div class="body">${ref}${item.rows.map((row, r) => renderRow(row, `${i}.${r}`)).join('')}${clue(item.clue)}</div>
     </section>`;
 }
 
 // Bars go in lines of 4, like a lead sheet. Repeats sit after the last bar.
-function renderRow(row) {
+// `key` is "item.row", for the bars' data-bar keys; progressions have none.
+function renderRow(row, key) {
   const lines = [];
   for (let i = 0; i < row.bars.length; i += BARS_PER_LINE) lines.push(row.bars.slice(i, i + BARS_PER_LINE));
   return lines
@@ -63,7 +65,8 @@ function renderRow(row) {
           const cls = ['bar'];
           if (row.open && li === 0 && bi === 0) cls.push('open');
           if (row.close && last && bi === bars.length - 1) cls.push('close');
-          return `<span class="${cls.join(' ')}">${chords.map((c) => `<span class="chord">${esc(c)}</span>`).join('')}</span>`;
+          const data = key ? ` data-bar="${key}.${li * BARS_PER_LINE + bi}"` : '';
+          return `<span class="${cls.join(' ')}"${data}>${chords.map((c) => `<span class="chord">${esc(c)}</span>`).join('')}</span>`;
         })
         .join('');
       return `<div class="row">${cells}${last ? `<span class="end">${repeats(row.repeats)}</span>${clue(row.clue)}` : ''}</div>`;

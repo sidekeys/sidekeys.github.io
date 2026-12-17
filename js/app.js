@@ -2,6 +2,7 @@ import { docToSetlists } from './parser.js';
 import { renderSong } from './render.js';
 import * as store from './store.js';
 import { chooseDoc, fetchDoc, preloadSignIn } from './google.js';
+import { enableMidi, setSong } from './beatbar.js';
 
 const $ = (id) => document.getElementById(id);
 const picker = $('song');
@@ -20,6 +21,7 @@ async function start() {
     showDoc(sample, 'Sample songs. Open the settings to choose your Google Doc.');
   }
   if (navigator.onLine) preloadSignIn().catch(() => {});
+  if (store.getMidi().enabled) startMidi();
   store.requestPersistence();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 }
@@ -51,6 +53,7 @@ function show(i) {
   picker.value = String(current);
   store.saveCurrentSong(setlist, song.title);
   view.innerHTML = renderSong(song);
+  setSong(song);
   view.scrollTop = 0;
 }
 
@@ -72,6 +75,7 @@ function setStatus(message, isError = false) {
 
 function openSettings() {
   $('doc-name').textContent = store.getSettings().docName || 'none';
+  $('midi-on').checked = store.getMidi().enabled;
   dialog.showModal();
 }
 
@@ -88,6 +92,19 @@ async function pickDoc() {
   }
 }
 
+function startMidi() {
+  const midiStatus = $('midi-status');
+  midiStatus.textContent = 'Connecting to MIDI…';
+  enableMidi((names) => {
+    midiStatus.textContent = names.length
+      ? `MIDI inputs: ${names.join(', ')}. The beat bar shows while clock arrives.`
+      : 'No MIDI input found. Plug in the keyboard.';
+  }).catch((err) => {
+    midiStatus.textContent = err.message;
+    setStatus(err.message, true);
+  });
+}
+
 function esc(text) {
   return text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 }
@@ -98,5 +115,10 @@ $('next').addEventListener('click', () => show(current + 1));
 $('refresh').addEventListener('click', refresh);
 $('open-settings').addEventListener('click', openSettings);
 $('choose-doc').addEventListener('click', pickDoc);
+$('midi-on').addEventListener('change', (event) => {
+  store.saveMidi({ ...store.getMidi(), enabled: event.target.checked });
+  if (event.target.checked) startMidi();
+  else $('midi-status').textContent = 'Reload the page to stop listening.';
+});
 
 start();

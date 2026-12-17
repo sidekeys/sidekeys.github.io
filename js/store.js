@@ -1,6 +1,6 @@
 // Everything the page keeps on the device. Nothing here leaves the browser.
 
-const KEYS = { settings: 'settings', doc: 'doc', loadedAt: 'docLoadedAt', song: 'currentSong' };
+const KEYS = { settings: 'settings', doc: 'doc', loadedAt: 'docLoadedAt', song: 'currentSong', midi: 'midi' };
 
 export function getSettings() {
   const { docId = '', docName = '' } = readJson(KEYS.settings) ?? {};
@@ -26,6 +26,15 @@ export function getCurrentSong() {
 
 export function saveCurrentSong(setlist, title) {
   localStorage.setItem(KEYS.song, JSON.stringify({ setlist, title }));
+}
+
+export function getMidi() {
+  const { enabled = false, mode = 'button' } = readJson(KEYS.midi) ?? {};
+  return { enabled, mode };
+}
+
+export function saveMidi(midi) {
+  localStorage.setItem(KEYS.midi, JSON.stringify(midi));
 }
 
 // Asks the browser not to clear our data when storage runs low.

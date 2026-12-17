@@ -14,10 +14,11 @@ Working:
 - Setlists and songs from the doc's tabs and headings.
 - Offline use, from the last loaded copy of the doc.
 - Install to the home screen.
+- Beat and bar display from MIDI clock, with the measured tempo.
+- The chart follows the clock, chord by chord.
 
 Planned:
 
-- Beat and bar display from MIDI clock, with tempo.
 - Section highlight and navigation, by touch or by keyboard (Bluetooth pedals work as keyboards).
 - Drawbars and presets sent to the keyboard.
 - Backing tracks.
@@ -38,6 +39,17 @@ Planned:
 3. Sign in with Google and pick your doc.
 
 Sidekeys can read only the doc you pick, and no other file. Tap ⟳ whenever you change the doc. Do this once on each device.
+
+## Beat bar
+
+1. Connect the keyboard's MIDI out to the phone or laptop, and turn on its MIDI clock.
+2. In the settings (⚙), tick **Listen to MIDI**.
+3. The beat bar shows 4 bars while clock arrives. It follows the song's `time:`, and shows the measured tempo, flagged when it differs from the song's `tempo:`.
+4. Set the downbeat in one of two modes. Hold the beat bar, or Space, for 1 second to switch.
+   - **tap**: tap the beat bar, or press Space, on a downbeat.
+   - **note**: tap to arm. The next note you play is the downbeat.
+5. The chart follows the clock: the current chord is highlighted, and the page scrolls with it. Repeats and references are played in order. A reference row shows the current chord, the bar and the pass.
+6. Click a bar to start from it: at once in tap mode, at the next note in note mode.
 
 ## Docs
 

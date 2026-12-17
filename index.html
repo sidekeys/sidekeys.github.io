@@ -18,6 +18,11 @@
     <button id="open-settings" aria-label="Settings">⚙</button>
   </nav>
   <div id="status" role="status"></div>
+  <div id="beatbar" hidden>
+    <span class="mode"></span>
+    <div class="cells"></div>
+    <span class="tempo"></span>
+  </div>
   <main id="view"></main>
 
   <dialog id="settings">
@@ -26,6 +31,8 @@
       <p>Song doc: <strong id="doc-name">none</strong></p>
       <button id="choose-doc" type="button">Choose Google Doc</button>
       <p class="hint">Sidekeys can read only the doc you choose. Your songs stay on this device.</p>
+      <label class="check"><input id="midi-on" type="checkbox"> Listen to MIDI: beat bar and tempo</label>
+      <p id="midi-status" class="hint"></p>
       <div class="actions">
         <button value="close">Close</button>
       </div>
