@@ -1,7 +1,7 @@
 import { docToSetlists } from './parser.js';
 import { renderSong } from './render.js';
 import * as store from './store.js';
-import { fetchDoc, parseDocId, preloadSignIn } from './google.js';
+import { chooseDoc, fetchDoc, preloadSignIn } from './google.js';
 
 const $ = (id) => document.getElementById(id);
 const picker = $('song');
@@ -17,10 +17,9 @@ async function start() {
     showDoc(doc, `Songs from ${new Date(loadedAt).toLocaleString()}`);
   } else {
     const sample = await (await fetch('sample/sample-doc.json')).json();
-    showDoc(sample, 'Sample songs. Open the settings to connect your Google Doc.');
+    showDoc(sample, 'Sample songs. Open the settings to choose your Google Doc.');
   }
-  const settings = store.getSettings();
-  if (settings.clientId && navigator.onLine) preloadSignIn().catch(() => {});
+  if (navigator.onLine) preloadSignIn().catch(() => {});
   store.requestPersistence();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 }
@@ -58,7 +57,7 @@ function show(i) {
 async function refresh() {
   setStatus('Loading songs from Google Docs…');
   try {
-    const doc = await fetchDoc(store.getSettings());
+    const doc = await fetchDoc(store.getSettings().docId);
     store.saveDoc(doc);
     showDoc(doc, `Songs loaded at ${new Date().toLocaleTimeString()}`);
   } catch (err) {
@@ -72,23 +71,21 @@ function setStatus(message, isError = false) {
 }
 
 function openSettings() {
-  const { docUrl, clientId } = store.getSettings();
-  $('doc-url').value = docUrl;
-  $('client-id').value = clientId;
+  $('doc-name').textContent = store.getSettings().docName || 'none';
   dialog.showModal();
 }
 
-function saveSettings(event) {
-  const docUrl = $('doc-url').value.trim();
-  const clientId = $('client-id').value.trim();
-  if (docUrl && !parseDocId(docUrl)) {
-    event.preventDefault();
-    $('doc-url').setCustomValidity('This is not a Google Docs link.');
-    $('doc-url').reportValidity();
-    return;
+// The picker opens over the page, so the settings dialog closes first.
+async function pickDoc() {
+  dialog.close();
+  try {
+    const doc = await chooseDoc();
+    if (!doc) return;
+    store.saveSettings({ docId: doc.id, docName: doc.name });
+    await refresh();
+  } catch (err) {
+    setStatus(err.message, true);
   }
-  store.saveSettings({ docUrl, clientId });
-  if (clientId && navigator.onLine) preloadSignIn().catch(() => {});
 }
 
 function esc(text) {
@@ -100,7 +97,6 @@ $('prev').addEventListener('click', () => show(current - 1));
 $('next').addEventListener('click', () => show(current + 1));
 $('refresh').addEventListener('click', refresh);
 $('open-settings').addEventListener('click', openSettings);
-$('save-settings').addEventListener('click', saveSettings);
-$('doc-url').addEventListener('input', (e) => e.target.setCustomValidity(''));
+$('choose-doc').addEventListener('click', pickDoc);
 
 start();

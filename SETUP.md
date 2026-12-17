@@ -1,44 +1,45 @@
-# Setup: Google client ID
+# Host your own copy
 
-The page reads your song doc with the Google Docs API. It needs an OAuth client ID from a Google Cloud project you own. This takes about 10 minutes and costs nothing.
+The hosted app at <https://sidekeys.github.io/> uses its own Google Cloud project. To host Sidekeys elsewhere, create your own project and put its values in `js/config.js`. This takes about 15 minutes and costs nothing.
 
 ## 1. Create a project
 
 1. Open <https://console.cloud.google.com/>.
 2. In the project picker at the top, choose **New project**. Name it, for example, "Sidekeys". Create it and select it.
+3. Note the **project number** from the project's **Dashboard**.
 
-## 2. Turn on the Google Docs API
+## 2. Turn on the APIs
 
 1. Go to **APIs & Services → Library**.
-2. Search for **Google Docs API** and choose **Enable**.
+2. Enable **Google Docs API**, **Google Drive API** and **Google Picker API**.
 
 ## 3. Set up the consent screen
 
 1. Go to **APIs & Services → OAuth consent screen** (also called **Google Auth Platform**).
-2. Choose **Get started**. Enter an app name ("Sidekeys") and your email address.
+2. Choose **Get started**. Enter an app name and a support email address.
 3. Audience: **External**.
-4. Under **Audience → Test users**, add your own Google account.
-5. Under **Data access**, add the scope `.../auth/documents.readonly`.
+4. Under **Data access**, add the scope `.../auth/drive.file`. It is the only scope Sidekeys needs.
+5. Under **Audience → Test users**, add your own Google account.
 
-Leave the app in **Testing**. Only the test users can then sign in, and Google needs no review.
+In **Testing**, only test users can sign in. To open the app to everyone, choose **Audience → Publish app**.
 
-## 4. Create the client ID
+## 4. Create the OAuth client
 
 1. Go to **APIs & Services → Credentials** (or **Google Auth Platform → Clients**).
 2. Choose **Create client → OAuth client ID**. Application type: **Web application**.
-3. Under **Authorized JavaScript origins**, add:
-   - `http://localhost:8000`, for the laptop.
-   - `https://sidekeys.github.io`, for the hosted page.
-   - If you host your own copy, add your own origin instead.
+3. Under **Authorized JavaScript origins**, add your site's origin, for example `https://example.github.io`, and `http://localhost:8000` for the laptop.
 4. Leave **Authorized redirect URIs** empty. Create the client.
-5. Copy the client ID. It ends with `.apps.googleusercontent.com`.
+5. Copy the client ID. It ends with `.apps.googleusercontent.com`. The app does not use the client secret: never publish it.
 
-## 5. Connect the page
+## 5. Create the API key
 
-1. Open <https://sidekeys.github.io/>. On a laptop you can also run `npm start` and open <http://localhost:8000>.
-2. Open the settings (⚙). Paste the Google Doc link and the client ID. Save.
-3. Tap ⟳. Google asks you to sign in and to allow read access to your docs. Google warns that the app is unverified: this is expected for a personal app in Testing.
+1. In **Credentials**, choose **Create credentials → API key**.
+2. Under **Application restrictions**, choose **Websites** and add:
+   - your site, for example `https://example.github.io/*`
+   - `http://localhost:8000/*`, for the laptop
+   - `https://docs.google.com/*`: the Picker runs in a frame from this site and sends the key from there.
+3. Under **API restrictions**, choose **Google Picker API** only.
 
-The page keeps the doc on the device. Without network it shows the last loaded copy. Tap ⟳ again whenever you change the doc.
+## 6. Put the values in the code
 
-Enter the doc link and the client ID once on each device you use.
+In `js/config.js`, set `clientId`, `apiKey` and `projectNumber`. The browser needs these values, so they are public by design. The restrictions above limit them to your site.

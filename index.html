@@ -23,16 +23,11 @@
   <dialog id="settings">
     <form method="dialog">
       <h2>Settings</h2>
-      <label>Google Doc link
-        <input id="doc-url" type="url" placeholder="https://docs.google.com/document/d/…" autocomplete="off">
-      </label>
-      <label>Google OAuth client ID
-        <input id="client-id" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off">
-      </label>
-      <p class="hint">Both stay on this device. <a href="https://github.com/sidekeys/sidekeys.github.io/blob/main/SETUP.md" target="_blank" rel="noopener">How to create the client ID</a>.</p>
+      <p>Song doc: <strong id="doc-name">none</strong></p>
+      <button id="choose-doc" type="button">Choose Google Doc</button>
+      <p class="hint">Sidekeys can read only the doc you choose. Your songs stay on this device.</p>
       <div class="actions">
-        <button value="cancel" formnovalidate>Cancel</button>
-        <button id="save-settings" value="save">Save</button>
+        <button value="close">Close</button>
       </div>
     </form>
   </dialog>

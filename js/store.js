@@ -3,7 +3,8 @@
 const KEYS = { settings: 'settings', doc: 'doc', loadedAt: 'docLoadedAt', song: 'currentSong' };
 
 export function getSettings() {
-  return { docUrl: '', clientId: '', ...readJson(KEYS.settings) };
+  const { docId = '', docName = '' } = readJson(KEYS.settings) ?? {};
+  return { docId, docName };
 }
 
 export function saveSettings(settings) {

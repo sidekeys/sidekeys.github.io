@@ -84,15 +84,6 @@ test('parseDrawbars rejects values outside 0-8', () => {
   assert.equal(parseDrawbars('12345'), null);
 });
 
-test('parseDocId accepts a Docs link or a bare ID', async () => {
-  const { parseDocId } = await import('../js/google.js');
-  const id = 'abcdefghijklmnopqrstuvwxyz_-0123';
-  assert.equal(parseDocId(`https://docs.google.com/document/d/${id}/edit?tab=t.0`), id);
-  assert.equal(parseDocId(id), id);
-  assert.equal(parseDocId('https://example.com/'), null);
-  assert.equal(parseDocId(''), null);
-});
-
 test('text before the first Heading 1 becomes a song named after the tab', () => {
   const para = (text, style = 'NORMAL_TEXT') => ({
     paragraph: { paragraphStyle: { namedStyleType: style }, elements: [{ textRun: { content: `${text}\n` } }] },

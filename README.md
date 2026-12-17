@@ -31,10 +31,18 @@ Planned:
 | Firefox on Android | Yes | No |
 | Safari | Yes | No |
 
+## Connect your Google Doc
+
+1. Write your songs in a Google Doc. See the [song syntax](docs/syntax.md).
+2. In Sidekeys, open the settings (⚙) and tap **Choose Google Doc**.
+3. Sign in with Google and pick your doc.
+
+Sidekeys can read only the doc you pick, and no other file. Tap ⟳ whenever you change the doc. Do this once on each device.
+
 ## Docs
 
 - [Song syntax](docs/syntax.md)
-- [Setup: connect your Google Doc](SETUP.md)
+- [Host your own copy](SETUP.md)
 
 ## Development
 
@@ -43,11 +51,11 @@ npm start   # serves the page on http://localhost:8000
 npm test    # runs the parser tests
 ```
 
-Without settings, the page shows the sample songs from `sample/sample-doc.json`. To change them, edit `sample/make-sample.mjs` and run `node sample/make-sample.mjs`. Sample songs must be in the public domain.
+Without a chosen doc, the page shows the sample songs from `sample/sample-doc.json`. To change them, edit `sample/make-sample.mjs` and run `node sample/make-sample.mjs`. Sample songs must be in the public domain.
 
 ## Privacy
 
-Sidekeys has no server. Your Google Doc link, your client ID and your songs stay in the browser on your device.
+Sidekeys has no server. Your songs stay in the browser on your device. The app talks only to Google, to sign you in and to read the doc you pick.
 
 ## License
 
