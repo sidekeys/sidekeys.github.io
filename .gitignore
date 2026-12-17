@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+# Local copies of the real song doc: never commit them.
+*.local.json
+# Working notes, kept local.
+notes/
